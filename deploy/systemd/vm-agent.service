@@ -1,0 +1,17 @@
+[Unit]
+Description=VM Observability Agent
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/vm-agent
+ExecStart=/usr/bin/python3 /opt/vm-agent/vm_agent.py
+Restart=always
+RestartSec=5
+Environment="API_URL=http://192.168.56.1:8080"
+Environment="API_TOKEN=<API_AUTH_TOKEN>"
+Environment="VM_AGENT_CONFIG=/vagrant/agent/config.yaml"
+
+[Install]
+WantedBy=multi-user.target
